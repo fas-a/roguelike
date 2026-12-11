@@ -8,10 +8,15 @@ public class PlayerControl : MonoBehaviour
     private bool isMoving;
     private bool isAttacking;
 
+    [SerializeField] private Collider2D attackColliderRight;
+    [SerializeField] private Collider2D attackColliderLeft;
+    private Collider2D currentAttackCollider;
+
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        currentAttackCollider = attackColliderRight;
     }
 
     private void OnEnable()
@@ -26,6 +31,18 @@ public class PlayerControl : MonoBehaviour
         if (PlayerEvents.Instance == null) return;
         PlayerEvents.Instance.OnPlayerAttack -= HandleAttack;
         PlayerEvents.Instance.OnPlayerAttackFinished -= HandleAttackFinished;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            EnemyHitBox enemyHitBox = other.GetComponent<EnemyHitBox>();
+            if (enemyHitBox != null)
+            {
+                enemyHitBox.GetHit();
+            }
+        }
     }
 
     private void FixedUpdate()
@@ -46,10 +63,12 @@ public class PlayerControl : MonoBehaviour
         if (movement.x < 0)
         {
             spriteRenderer.flipX = true;
+            currentAttackCollider = attackColliderLeft;
         }
         else if (movement.x > 0)
         {
             spriteRenderer.flipX = false;
+            currentAttackCollider = attackColliderRight;
         }
         transform.Translate(movement * speed * Time.fixedDeltaTime);
     }
@@ -58,6 +77,7 @@ public class PlayerControl : MonoBehaviour
     {
         if (isAttacking) return;
         isAttacking = true;
+        currentAttackCollider.enabled = true;
         if (isMoving)
         {
             isMoving = false;
@@ -68,5 +88,6 @@ public class PlayerControl : MonoBehaviour
     private void HandleAttackFinished()
     {
         isAttacking = false;
+        currentAttackCollider.enabled = false;
     }
 }
