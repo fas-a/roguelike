@@ -3,30 +3,38 @@ using UnityEngine.InputSystem;
 
 public class PlayerInput : MonoBehaviour
 {
-    InputSystem_Actions playerInputActions;
+    private InputSystem_Actions playerInputActions;
+
     public Vector2 MovementInput { get; private set; }
 
-    void Awake()
+    private void Awake()
     {
         playerInputActions = new InputSystem_Actions();
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
         playerInputActions.Enable();
         playerInputActions.Player.Move.performed += OnMovement;
         playerInputActions.Player.Move.canceled += OnMovement;
+        playerInputActions.Player.Attack.performed += OnAttack;
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
         playerInputActions.Player.Move.performed -= OnMovement;
         playerInputActions.Player.Move.canceled -= OnMovement;
+        playerInputActions.Player.Attack.performed -= OnAttack;
         playerInputActions.Disable();
     }
 
     private void OnMovement(InputAction.CallbackContext context)
     {
         MovementInput = context.ReadValue<Vector2>();
+    }
+
+    private void OnAttack(InputAction.CallbackContext context)
+    {
+        PlayerEvents.Instance?.RaisePlayerAttack();
     }
 }

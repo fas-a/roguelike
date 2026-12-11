@@ -124,12 +124,12 @@ TextureImporter:
       name: Soldier_Attack02_0
       rect:
         serializedVersion: 2
-        x: 40
-        y: 39
-        width: 19
-        height: 23
+        x: 0
+        y: 0
+        width: 100
+        height: 100
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -146,12 +146,12 @@ TextureImporter:
       name: Soldier_Attack02_1
       rect:
         serializedVersion: 2
-        x: 140
-        y: 46
-        width: 21
-        height: 24
+        x: 100
+        y: 0
+        width: 100
+        height: 100
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -168,12 +168,12 @@ TextureImporter:
       name: Soldier_Attack02_2
       rect:
         serializedVersion: 2
-        x: 242
-        y: 47
-        width: 20
-        height: 22
+        x: 200
+        y: 0
+        width: 100
+        height: 100
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,12 +190,12 @@ TextureImporter:
       name: Soldier_Attack02_3
       rect:
         serializedVersion: 2
-        x: 341
-        y: 39
-        width: 30
-        height: 26
+        x: 300
+        y: 0
+        width: 100
+        height: 100
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,12 +212,12 @@ TextureImporter:
       name: Soldier_Attack02_4
       rect:
         serializedVersion: 2
-        x: 441
-        y: 39
-        width: 30
-        height: 20
+        x: 400
+        y: 0
+        width: 100
+        height: 100
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -234,12 +234,12 @@ TextureImporter:
       name: Soldier_Attack02_5
       rect:
         serializedVersion: 2
-        x: 541
-        y: 39
-        width: 30
-        height: 21
+        x: 500
+        y: 0
+        width: 100
+        height: 100
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -252,55 +252,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Soldier_Attack02_6
-      rect:
-        serializedVersion: 2
-        x: 143
-        y: 39
-        width: 15
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a60ebfd9ddccce080800000000000000
-      internalID: -9156718690140692374
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Soldier_Attack02_7
-      rect:
-        serializedVersion: 2
-        x: 245
-        y: 39
-        width: 15
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1f60b253b76f35ef0800000000000000
-      internalID: -120481755975448847
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 377bb7fda49538d4aa9a0cea038d2ec7
     internalID: 0
     vertices: []
     indices: 
@@ -316,8 +272,6 @@ TextureImporter:
       Soldier_Attack02_3: -485474084187396021
       Soldier_Attack02_4: 919828676230503111
       Soldier_Attack02_5: 7541349493881095492
-      Soldier_Attack02_6: -9156718690140692374
-      Soldier_Attack02_7: -120481755975448847
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
