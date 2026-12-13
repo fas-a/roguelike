@@ -2,19 +2,11 @@ using UnityEngine;
 
 public class EnemyHitBox : MonoBehaviour
 {
-    void Start()
-    {
-        
-    }
+    private EnemyMovement enemyMovement;
+    private void Awake() { enemyMovement = GetComponentInParent<EnemyMovement>(); }
 
-    // Update is called once per frame
-    void Update()
+    public void GetHit(Vector2 sourcePosition)
     {
-        
-    }
-
-    public void GetHit()
-    {
-        Debug.Log(transform.name + ": kyaaa!>_<");
+        if (enemyMovement != null) enemyMovement.Hurt(sourcePosition);
     }
 }

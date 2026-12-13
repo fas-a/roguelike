@@ -3,18 +3,24 @@ using UnityEngine;
 public class PlayerAnimator : MonoBehaviour
 {
     private Animator animator;
+    private PlayerControl playerControl;
     bool isAttacking = false;
+    public void DisableAttackCollider() { playerControl.DisableAttackCollider(); }
+    public void EnableAttackCollider()  { playerControl.EnableAttackCollider(); }
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        playerControl = GetComponentInParent<PlayerControl>();
     }
+
 
     private void OnEnable()
     {
         if (PlayerEvents.Instance == null) return;
         PlayerEvents.Instance.OnPlayerMovement += HandlePlayerMovement;
         PlayerEvents.Instance.OnPlayerAttack += HandlePlayerAttack;
+        PlayerEvents.Instance.OnPlayerHurt += HandlePlayerHurt;
     }
 
     private void OnDisable()
@@ -22,6 +28,7 @@ public class PlayerAnimator : MonoBehaviour
         if (PlayerEvents.Instance == null) return;
         PlayerEvents.Instance.OnPlayerMovement -= HandlePlayerMovement;
         PlayerEvents.Instance.OnPlayerAttack -= HandlePlayerAttack;
+        PlayerEvents.Instance.OnPlayerHurt -= HandlePlayerHurt;
     }
 
     private void HandlePlayerMovement(bool isMoving)
@@ -40,5 +47,12 @@ public class PlayerAnimator : MonoBehaviour
     {
         isAttacking = false;
         PlayerEvents.Instance?.RaisePlayerAttackFinished();
+    }
+
+    private void HandlePlayerHurt()
+    {
+        isAttacking = false;
+        animator.ResetTrigger("Attack");
+        animator.SetTrigger("Hurt");
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class PlayerControl : MonoBehaviour
 {
@@ -6,48 +7,67 @@ public class PlayerControl : MonoBehaviour
     private PlayerInput playerInput;
     private SpriteRenderer spriteRenderer;
     private bool isMoving;
-    private bool isAttacking;
+    private bool isAttacking = false;
 
     [SerializeField] private Collider2D attackColliderRight;
     [SerializeField] private Collider2D attackColliderLeft;
     private Collider2D currentAttackCollider;
+
+    [SerializeField] private float knockbackDistance = 0.5f;
+    [SerializeField] private float stunDuration = 0.1f;
+    private bool isStunned = false;
+    private Coroutine hurtRoutine;
 
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         currentAttackCollider = attackColliderRight;
+        attackColliderRight.enabled = false;
+        attackColliderLeft.enabled = false;
     }
 
-    private void OnEnable()
+    private void Start()
     {
-        if (PlayerEvents.Instance == null) return;
+        if (PlayerEvents.Instance == null)
+        {
+            Debug.LogError("PlayerEvents instance not found!");
+            return;
+        }
+
         PlayerEvents.Instance.OnPlayerAttack += HandleAttack;
         PlayerEvents.Instance.OnPlayerAttackFinished += HandleAttackFinished;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         if (PlayerEvents.Instance == null) return;
+
         PlayerEvents.Instance.OnPlayerAttack -= HandleAttack;
         PlayerEvents.Instance.OnPlayerAttackFinished -= HandleAttackFinished;
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (isAttacking && other.CompareTag("Enemy"))
         {
-            EnemyHitBox enemyHitBox = other.GetComponent<EnemyHitBox>();
-            if (enemyHitBox != null)
+            EnemyHitBox hb = other.GetComponent<EnemyHitBox>();
+            if (hb != null)
             {
-                enemyHitBox.GetHit();
+                hb.GetHit(transform.position);
+                return;
             }
+        }
+        EnemyAttack ea = other.GetComponentInParent<EnemyAttack>();
+        if (ea != null && ea.IsAttackCollider(other))
+        {
+            Hurt(ea.transform.position);
         }
     }
 
     private void FixedUpdate()
     {
-        if (playerInput == null || isAttacking) return;
+        if (playerInput == null || isAttacking || isStunned) return;
         Vector2 movementInput = playerInput.MovementInput;
         bool currentlyMoving = movementInput.sqrMagnitude > 0.01f;
         if (isMoving != currentlyMoving)
@@ -60,12 +80,12 @@ public class PlayerControl : MonoBehaviour
             movementInput.y,
             0f
         );
-        if (movement.x < 0)
+        if (movement.x < 0 && !spriteRenderer.flipX)
         {
             spriteRenderer.flipX = true;
             currentAttackCollider = attackColliderLeft;
         }
-        else if (movement.x > 0)
+        else if (movement.x > 0 && spriteRenderer.flipX)
         {
             spriteRenderer.flipX = false;
             currentAttackCollider = attackColliderRight;
@@ -75,9 +95,8 @@ public class PlayerControl : MonoBehaviour
 
     private void HandleAttack()
     {
-        if (isAttacking) return;
+        if (isAttacking || isStunned) return;
         isAttacking = true;
-        currentAttackCollider.enabled = true;
         if (isMoving)
         {
             isMoving = false;
@@ -85,9 +104,52 @@ public class PlayerControl : MonoBehaviour
         }
     }
 
+    public void EnableAttackCollider()
+    {
+        if (isAttacking) currentAttackCollider.enabled = true;
+    }
+
+    public void DisableAttackCollider()
+    {
+        attackColliderRight.enabled = false;
+        attackColliderLeft.enabled = false;
+    }
+
     private void HandleAttackFinished()
     {
         isAttacking = false;
-        currentAttackCollider.enabled = false;
+        DisableAttackCollider();
+    }
+
+    public void Hurt(Vector2 sourcePosition)
+    {
+        if (hurtRoutine != null) StopCoroutine(hurtRoutine);
+        isAttacking = false;
+        if (attackColliderRight != null) attackColliderRight.enabled = false;
+        if (attackColliderLeft != null) attackColliderLeft.enabled = false;
+        if (isMoving) { isMoving = false; PlayerEvents.Instance?.RaisePlayerMovement(false); }
+
+        Vector2 dir = (Vector2)transform.position - sourcePosition;
+        dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector2.left;
+
+        PlayerEvents.Instance?.RaisePlayerHurt();
+        hurtRoutine = StartCoroutine(HurtRoutine(dir));
+    }
+
+    private IEnumerator HurtRoutine(Vector2 dir)
+    {
+        isStunned = true;
+        if (PlayerEvents.Instance != null) PlayerEvents.Instance.IsStunned = true;
+        float spd = knockbackDistance / stunDuration;
+        float t = 0f;
+        while (t < stunDuration)
+        {
+            transform.Translate((Vector3)(dir * spd * Time.fixedDeltaTime), Space.World);
+            t += Time.fixedDeltaTime;
+            yield return new WaitForFixedUpdate();
+        }
+        isStunned = false;
+        if (PlayerEvents.Instance != null) PlayerEvents.Instance.IsStunned = false;
+        hurtRoutine = null;
     }
 }

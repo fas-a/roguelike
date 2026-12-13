@@ -8,6 +8,8 @@ public class PlayerEvents : MonoBehaviour
     public event Action<bool> OnPlayerMovement;
     public event Action OnPlayerAttack;
     public event Action OnPlayerAttackFinished;
+    public event Action OnPlayerHurt;
+    public bool IsStunned { get; set; } 
 
     private void Awake()
     {
@@ -25,13 +27,19 @@ public class PlayerEvents : MonoBehaviour
         OnPlayerMovement?.Invoke(isMoving);
     }
 
-    public void RaisePlayerAttack()
-    {
-        OnPlayerAttack?.Invoke();
-    }
-
     public void RaisePlayerAttackFinished()
     {
         OnPlayerAttackFinished?.Invoke();
+    }
+
+    public void RaisePlayerAttack()
+    {
+        if (IsStunned) return;
+        OnPlayerAttack?.Invoke();
+    }
+
+    public void RaisePlayerHurt() 
+    {
+        OnPlayerHurt?.Invoke(); 
     }
 }
