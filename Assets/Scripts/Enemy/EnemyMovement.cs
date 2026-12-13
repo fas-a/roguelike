@@ -15,13 +15,41 @@ public class EnemyMovement : MonoBehaviour
     private bool isWalking;
     private Coroutine hurtRoutine;
 
+    private bool isDead;
+
     public bool IsStunned => isStunned;
+    public bool IsDead => isDead;
 
-    private void Awake() { spriteRenderer = GetComponent<SpriteRenderer>(); }
+    public void Die()
+    {
+        if (isDead) return;
+        isDead = true;
+        if (hurtRoutine != null) StopCoroutine(hurtRoutine);
+        hurtRoutine = null;
+        isStunned = false;
+        target = null;
+        enemyAttack.CancelAttack();
+        SetWalking(false);
+    }
 
-    public void SetTarget(Transform player) { target = player; }
-    public void StopChasing() { target = null; }
-    public void SetBusy(bool busy) { isBusy = busy; }
+    private void Awake() 
+    { 
+        spriteRenderer = GetComponent<SpriteRenderer>(); 
+        moveSpeed = GetComponent<EnemyStats>().GetMoveSpeed;
+    }
+
+    public void SetTarget(Transform player) 
+    { 
+        if (!isDead) target = player; 
+    }
+    public void StopChasing() 
+    { 
+        target = null; 
+    }
+    public void SetBusy(bool busy) 
+    { 
+        isBusy = busy; 
+    }
 
     public void Hurt(Vector2 sourcePosition)
     {
@@ -58,6 +86,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void Update()
     {
+        if (isDead) return;
         bool shouldMove = target != null && !isBusy && !isStunned;
         SetWalking(shouldMove);
         if (!shouldMove) return;

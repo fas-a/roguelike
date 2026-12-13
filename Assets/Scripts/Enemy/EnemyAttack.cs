@@ -11,9 +11,13 @@ public class EnemyAttack : MonoBehaviour
     public void CancelAttack() { EndAttack(); }
     private bool isAttacking = false;
 
+    private EnemyStats enemyStats;
+    public int Damage => enemyStats != null ? enemyStats.Damage : 1;
+
     private void Awake()
     {
         if (enemyMovement == null) enemyMovement = GetComponentInParent<EnemyMovement>();
+        enemyStats = GetComponentInParent<EnemyStats>();
     }
 
     void Start()
@@ -42,7 +46,7 @@ public class EnemyAttack : MonoBehaviour
 
     public void HandleAttack()
     {
-        if (isAttacking || enemyMovement.IsStunned) return;
+        if (isAttacking || enemyMovement.IsStunned || enemyMovement.IsDead) return;
         isAttacking = true;
         enemyMovement.SetBusy(true);
         enemyAnimator.SetIsAttacking();

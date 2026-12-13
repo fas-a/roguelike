@@ -9,7 +9,9 @@ public class PlayerEvents : MonoBehaviour
     public event Action OnPlayerAttack;
     public event Action OnPlayerAttackFinished;
     public event Action OnPlayerHurt;
+    public event Action OnPlayerDead;
     public bool IsStunned { get; set; } 
+    public bool IsDead { get; private set; }
 
     private void Awake()
     {
@@ -34,8 +36,14 @@ public class PlayerEvents : MonoBehaviour
 
     public void RaisePlayerAttack()
     {
-        if (IsStunned) return;
+        if (IsStunned || IsDead) return;
         OnPlayerAttack?.Invoke();
+    }
+
+    public void RaisePlayerDead()
+    {
+        IsDead = true;
+        OnPlayerDead?.Invoke();
     }
 
     public void RaisePlayerHurt() 

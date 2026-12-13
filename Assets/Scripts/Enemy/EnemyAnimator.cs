@@ -32,4 +32,9 @@ public class EnemyAnimator : MonoBehaviour
     { 
         enemyAttack.AttackAnimationFinished(); 
     }
+
+    public void SetDead()
+    {
+        animator.SetTrigger("Dead");
+    }
 }

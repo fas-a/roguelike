@@ -21,6 +21,7 @@ public class PlayerAnimator : MonoBehaviour
         PlayerEvents.Instance.OnPlayerMovement += HandlePlayerMovement;
         PlayerEvents.Instance.OnPlayerAttack += HandlePlayerAttack;
         PlayerEvents.Instance.OnPlayerHurt += HandlePlayerHurt;
+        PlayerEvents.Instance.OnPlayerDead += HandlePlayerDead;
     }
 
     private void OnDisable()
@@ -29,6 +30,7 @@ public class PlayerAnimator : MonoBehaviour
         PlayerEvents.Instance.OnPlayerMovement -= HandlePlayerMovement;
         PlayerEvents.Instance.OnPlayerAttack -= HandlePlayerAttack;
         PlayerEvents.Instance.OnPlayerHurt -= HandlePlayerHurt;
+        PlayerEvents.Instance.OnPlayerDead -= HandlePlayerDead;
     }
 
     private void HandlePlayerMovement(bool isMoving)
@@ -47,6 +49,15 @@ public class PlayerAnimator : MonoBehaviour
     {
         isAttacking = false;
         PlayerEvents.Instance?.RaisePlayerAttackFinished();
+    }
+
+    private void HandlePlayerDead()
+    {
+        isAttacking = false;
+        animator.ResetTrigger("Attack");
+        animator.ResetTrigger("Hurt");
+        animator.SetBool("isMoving", false);
+        animator.SetTrigger("Dead");
     }
 
     private void HandlePlayerHurt()
