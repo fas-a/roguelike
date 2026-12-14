@@ -18,6 +18,7 @@ public class PlayerInput : MonoBehaviour
         playerInputActions.Player.Move.performed += OnMovement;
         playerInputActions.Player.Move.canceled += OnMovement;
         playerInputActions.Player.Attack.performed += OnAttack;
+        playerInputActions.Player.Interact.performed += OnInteract;
     }
 
     private void OnDisable()
@@ -25,12 +26,18 @@ public class PlayerInput : MonoBehaviour
         playerInputActions.Player.Move.performed -= OnMovement;
         playerInputActions.Player.Move.canceled -= OnMovement;
         playerInputActions.Player.Attack.performed -= OnAttack;
+        playerInputActions.Player.Interact.performed -= OnInteract;
         playerInputActions.Disable();
     }
 
     private void OnMovement(InputAction.CallbackContext context)
     {
         MovementInput = context.ReadValue<Vector2>();
+    }
+
+    private void OnInteract(InputAction.CallbackContext context)
+    {
+        PlayerEvents.Instance?.RaisePlayerInteract();
     }
 
     private void OnAttack(InputAction.CallbackContext context)

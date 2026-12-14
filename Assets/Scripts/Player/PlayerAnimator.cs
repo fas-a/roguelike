@@ -3,15 +3,15 @@ using UnityEngine;
 public class PlayerAnimator : MonoBehaviour
 {
     private Animator animator;
-    private PlayerControl playerControl;
+    private PlayerCombat playerCombat;
     bool isAttacking = false;
-    public void DisableAttackCollider() { playerControl.DisableAttackCollider(); }
-    public void EnableAttackCollider()  { playerControl.EnableAttackCollider(); }
+    public void DisableAttackCollider() { playerCombat.DisableAttackCollider(); }
+    public void EnableAttackCollider()  { playerCombat.EnableAttackCollider(); }
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
-        playerControl = GetComponentInParent<PlayerControl>();
+        playerCombat = GetComponentInParent<PlayerCombat>();
     }
 
 

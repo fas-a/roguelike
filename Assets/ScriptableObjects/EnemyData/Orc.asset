@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acb3e255671339143b7dbd0e4e534d00, type: 3}
   m_Name: Orc
   m_EditorClassIdentifier: 
-  enemyName: 
+  enemyName: Orc
   maxHealth: 3
   damage: 1
-  moveSpeed: 1
+  moveSpeed: 0.8

@@ -35,6 +35,10 @@ public class EnemyMovement : MonoBehaviour
     private void Awake() 
     { 
         spriteRenderer = GetComponent<SpriteRenderer>(); 
+    }
+
+    private void Start()
+    {
         moveSpeed = GetComponent<EnemyStats>().GetMoveSpeed;
     }
 
