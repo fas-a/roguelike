@@ -30,6 +30,15 @@ public class PlayerInput : MonoBehaviour
         playerInputActions.Disable();
     }
 
+    private void Update()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        if (keyboard.digit1Key.wasPressedThisFrame) PlayerEvents.Instance?.RaisePlayerUseItem(0);
+        if (keyboard.digit2Key.wasPressedThisFrame) PlayerEvents.Instance?.RaisePlayerUseItem(1);
+    }
+
     private void OnMovement(InputAction.CallbackContext context)
     {
         MovementInput = context.ReadValue<Vector2>();

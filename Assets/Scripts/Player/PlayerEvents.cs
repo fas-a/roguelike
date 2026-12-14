@@ -11,6 +11,7 @@ public class PlayerEvents : MonoBehaviour
     public event Action OnPlayerHurt;
     public event Action OnPlayerDead;
     public event Action OnPlayerInteract;
+    public event Action<int> OnPlayerUseItem;
     public bool IsStunned { get; set; } 
     public bool IsDead { get; private set; }
 
@@ -39,6 +40,11 @@ public class PlayerEvents : MonoBehaviour
     {
         if (IsStunned || IsDead) return;
         OnPlayerAttack?.Invoke();
+    }
+
+    public void RaisePlayerUseItem(int slotIndex)
+    {
+        OnPlayerUseItem?.Invoke(slotIndex);
     }
 
     public void RaisePlayerInteract()
