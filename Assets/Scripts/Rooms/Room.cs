@@ -8,13 +8,10 @@ public abstract class Room : MonoBehaviour
     public GameObject doorOpen;
     public GameObject doorClosed;
 
-    public virtual void Activate()
+    public void Complete()
     {
-        doorClosed.SetActive(true);
-        doorOpen.SetActive(false);
+        UnlockExits();
     }
-
-    public abstract void Complete();
 
     protected void UnlockExits()
     {

@@ -33,11 +33,10 @@ public class CombatRoom : Room
         Activate();
     }
 
-    public override void Activate()
+    private void Activate()
     {
         if (isActivated || isCompleted) return;
 
-        base.Activate();
         isActivated = true;
 
         if (spawnPoints == null || spawnPoints.Length == 0)
@@ -133,26 +132,10 @@ public class CombatRoom : Room
     private void OnEnemyDefeated(EnemyStats enemy)
     {
         if (!aliveEnemies.Remove(enemy)) return;
-
-        Debug.Log($"Remaining Enemies: {aliveEnemies.Count}");
-
         if (aliveEnemies.Count == 0)
         {
-            Debug.Log($"Wave {currentWaveIndex} Completed!");
-
             StartNextWave();
         }
-    }
-
-    public override void Complete()
-    {
-        if (isCompleted) return;
-
-        isCompleted = true;
-
-        Debug.Log("Combat Room Completed");
-
-        UnlockExits();
     }
 }
 

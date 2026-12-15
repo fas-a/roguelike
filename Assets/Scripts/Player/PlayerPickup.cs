@@ -42,7 +42,6 @@ public class PlayerPickup : MonoBehaviour
 
         if (!inventory.TryAdd(nearest.Data))
         {
-            Debug.Log("Inventory penuh (maks " + PlayerInventory.Capacity + " item).");
             return;
         }
 
