@@ -33,7 +33,6 @@ public class RoomExit : MonoBehaviour
     {
         if (isExit && !isLocked)
         {
-            Debug.Log("Player Interacted with Exit");
             RunManager.Instance?.LoadRoom(nextRoom);
         }
     }

@@ -19,7 +19,6 @@ public class RunManager : MonoBehaviour
 
     public void LoadRoom(GameObject nextRoom)
     {
-        Debug.Log("Loading room: " + nextRoom.name);
         Destroy(currentRoom);
         currentRoom = Instantiate(nextRoom, Vector3.zero, Quaternion.identity);
         player.transform.position = currentRoom.GetComponent<Room>().playerSpawnPoint.position;

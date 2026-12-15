@@ -2321,7 +2321,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6117596292729625908
 Transform:
   m_ObjectHideFlags: 0
@@ -2718,7 +2718,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8066133035786310985}
-  - component: {fileID: 2160038906405173992}
+  - component: {fileID: 8318383456176500875}
   m_Layer: 0
   m_Name: RoomStart
   m_TagString: Untagged
@@ -2743,7 +2743,7 @@ Transform:
   - {fileID: 1076006005221197741}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2160038906405173992
+--- !u!114 &8318383456176500875
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2752,7 +2752,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1697467039368299132}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9775e336382f56418e395ec14304c6d, type: 3}
+  m_Script: {fileID: 11500000, guid: 64af966b7b606cf45aad15c494dec4f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   door:
@@ -2760,6 +2760,8 @@ MonoBehaviour:
   - {fileID: 620573149838281757}
   - {fileID: 4013555726529924659}
   playerSpawnPoint: {fileID: 1076006005221197741}
+  doorOpen: {fileID: 7778184329047816988}
+  doorClosed: {fileID: 1301363748347453151}
 --- !u!1 &2378073908419403373
 GameObject:
   m_ObjectHideFlags: 0
@@ -4275,7 +4277,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5451045639162480617
 Transform:
   m_ObjectHideFlags: 0
