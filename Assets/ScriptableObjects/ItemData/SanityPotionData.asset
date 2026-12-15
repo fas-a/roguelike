@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 389545b00b7813e44bf68ef6b6f751ac, type: 3}
   m_Name: SanityPotionData
   m_EditorClassIdentifier: 
-  itemName: HealthPotion
+  itemName: Sanity
   icon: {fileID: 21300000, guid: c3611ba0ecc415d40bbaaf067b158995, type: 3}
-  healthRestore: 1
-  sanityRestore: 0
+  healthRestore: 0
+  sanityRestore: 30

@@ -23,6 +23,8 @@ public class Items : MonoBehaviour
 
     public ItemData Data => itemData;
 
+    public event System.Action<Items> Collected;
+
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -62,7 +64,6 @@ public class Items : MonoBehaviour
         Shader shader = Shader.Find("GUI/Text Shader");
         if (shader == null)
         {
-            Debug.LogWarning("Shader 'GUI/Text Shader' tidak ditemukan. Isi Outline Material di Inspector.");
             return null;
         }
         fallbackMaterial = new Material(shader);
@@ -108,6 +109,14 @@ public class Items : MonoBehaviour
 
     public void Collect()
     {
+        Collected?.Invoke(this);
+        Destroy(gameObject);
+    }
+
+    public void Dismiss()
+    {
+        if (nearbyPickup != null) nearbyPickup.Unregister(this);
+        nearbyPickup = null;
         Destroy(gameObject);
     }
 

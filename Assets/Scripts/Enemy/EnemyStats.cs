@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class EnemyStats : MonoBehaviour
 {
+    public static event Action<EnemyStats> OnEnemyDied;
+
     [SerializeField] private EnemyData enemyData;
     private int maxHealth;
     private int currentHealth;
@@ -34,6 +37,7 @@ public class EnemyStats : MonoBehaviour
     {
         GetComponent<EnemyMovement>().Die();
         GetComponent<EnemyAnimator>().SetDead();
+        OnEnemyDied?.Invoke(this);
     }
 
     public void DestroyEnemy()
