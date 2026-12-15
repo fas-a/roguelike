@@ -382,7 +382,7 @@ GameObject:
   - component: {fileID: 1597054478921615388}
   - component: {fileID: 4256253517513461494}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: OrcBoss
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -398,7 +398,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.52, y: -0.07, z: 0}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalScale: {x: 200, y: 200, z: 200}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2930140684434197168}
@@ -602,4 +602,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fc82ee3944c3643a3e7b4a7130e945, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyData: {fileID: 11400000, guid: 36621ab637c343d469dac4bc3f5c7e08, type: 2}
+  enemyData: {fileID: 11400000, guid: f3244f4eedc7e024eae08e29a8bdd380, type: 2}

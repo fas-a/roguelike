@@ -816,7 +816,7 @@ PrefabInstance:
     - target: {fileID: 620573149838281757, guid: a23d8f9d0b9813e4999d845b5eafb29f, type: 3}
       propertyPath: nextRoom
       value: 
-      objectReference: {fileID: 1697467039368299132, guid: a0792f8b49bd9fa4298ced40b07f4b99, type: 3}
+      objectReference: {fileID: 1697467039368299132, guid: 49f7e9f271d568240b776fff07b97f26, type: 3}
     - target: {fileID: 1697467039368299132, guid: a23d8f9d0b9813e4999d845b5eafb29f, type: 3}
       propertyPath: m_Name
       value: RoomStart
