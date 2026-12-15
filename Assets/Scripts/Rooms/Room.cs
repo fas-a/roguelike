@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 public abstract class Room : MonoBehaviour
 {
@@ -20,6 +19,14 @@ public abstract class Room : MonoBehaviour
         foreach (RoomExit exit in door)
         {
             exit.UnlockExit();
+        }
+    }
+
+    public void SetNextRoom(GameObject nextRoom)
+    {
+        foreach (RoomExit exit in door)
+        {
+            exit.SetNextRoom(nextRoom);
         }
     }
 }

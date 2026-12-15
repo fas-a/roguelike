@@ -803,6 +803,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76547da6b16936c4696a1182f4f72475, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  roomPool:
+  - {fileID: 11400000, guid: bb4f665552bfd1045ac51b582b5d0580, type: 2}
+  - {fileID: 11400000, guid: 9e1b812a67785504abef6f4331e100a9, type: 2}
+  - {fileID: 11400000, guid: f089d294c099d7743a3272a25edc0cda, type: 2}
+  bossRoom: {fileID: 1697467039368299132, guid: 49f7e9f271d568240b776fff07b97f26, type: 3}
+  maxNormalRooms: 5
   currentRoom: {fileID: 268526821}
   player: {fileID: 1208035134}
 --- !u!1001 &1652887854

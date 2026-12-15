@@ -4,16 +4,20 @@ public class RoomExit : MonoBehaviour
 {
     private bool isExit = false;
     private bool isLocked = true;
+
     [SerializeField] private GameObject nextRoom;
 
-    void Start()
+    private void Start()
     {
         PlayerEvents.Instance.OnPlayerInteract += HandleExit;
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
-        PlayerEvents.Instance.OnPlayerInteract -= HandleExit;
+        if (PlayerEvents.Instance != null)
+        {
+            PlayerEvents.Instance.OnPlayerInteract -= HandleExit;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -24,14 +28,27 @@ public class RoomExit : MonoBehaviour
         }
     }
 
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            isExit = false;
+        }
+    }
+
     public void UnlockExit()
     {
         isLocked = false;
     }
 
+    public void SetNextRoom(GameObject room)
+    {
+        nextRoom = room;
+    }
+
     private void HandleExit()
     {
-        if (isExit && !isLocked)
+        if (isExit && !isLocked && nextRoom != null)
         {
             RunManager.Instance?.LoadRoom(nextRoom);
         }
