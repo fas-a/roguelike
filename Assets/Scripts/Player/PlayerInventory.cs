@@ -52,12 +52,10 @@ public class PlayerInventory : MonoBehaviour
 
         if (!healed && !calmed)
         {
-            Debug.Log($"{item.itemName} tidak dipakai: tidak ada efek.");
             return;
         }
 
         items.RemoveAt(slotIndex);
-        Debug.Log($"Used {item.itemName}. Inventory: {items.Count}/{Capacity}");
         OnInventoryChanged?.Invoke();
     }
 }

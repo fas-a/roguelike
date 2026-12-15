@@ -2742,6 +2742,7 @@ Transform:
   - {fileID: 276214134022225052}
   - {fileID: 1076006005221197741}
   - {fileID: 8981517654797400292}
+  - {fileID: 4665010986469601612}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9023963671132672743
@@ -2763,19 +2764,7 @@ MonoBehaviour:
   playerSpawnPoint: {fileID: 1076006005221197741}
   doorOpen: {fileID: 7778184329047816988}
   doorClosed: {fileID: 1301363748347453151}
-  waves:
-  - enemies:
-    - enemyPrefab: {fileID: 5827937404291054082, guid: 284ecd981e5162b4c9e2847c24231cdf, type: 3}
-      spawnCount: 4
-  - enemies:
-    - enemyPrefab: {fileID: 5827937404291054082, guid: 284ecd981e5162b4c9e2847c24231cdf, type: 3}
-      spawnCount: 8
-  spawnPoints:
-  - {fileID: 939940870004980096}
-  - {fileID: 8438746322319522340}
-  - {fileID: 1545656133198968733}
-  - {fileID: 5227940689049639839}
-  spawnOffset: 0.5
+  waveSpawner: {fileID: 8375700884795492977}
 --- !u!1 &2378073908419403373
 GameObject:
   m_ObjectHideFlags: 0
@@ -3864,6 +3853,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8981517654797400292}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5286552898366391631
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4665010986469601612}
+  - component: {fileID: 8375700884795492977}
+  m_Layer: 0
+  m_Name: WaveSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4665010986469601612
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5286552898366391631}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8066133035786310985}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8375700884795492977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5286552898366391631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cddfd3454f3b6f4abdcfd3a67af9ab9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waves:
+  - enemies:
+    - enemyPrefab: {fileID: 5827937404291054082, guid: 284ecd981e5162b4c9e2847c24231cdf, type: 3}
+      spawnCount: 4
+  - enemies:
+    - enemyPrefab: {fileID: 5827937404291054082, guid: 284ecd981e5162b4c9e2847c24231cdf, type: 3}
+      spawnCount: 8
+  spawnPoints:
+  - {fileID: 939940870004980096}
+  - {fileID: 8438746322319522340}
+  - {fileID: 1545656133198968733}
+  - {fileID: 5227940689049639839}
+  spawnOffset: 0.5
 --- !u!1 &6160178172663236160
 GameObject:
   m_ObjectHideFlags: 0

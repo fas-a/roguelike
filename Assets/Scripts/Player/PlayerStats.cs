@@ -39,9 +39,9 @@ public class PlayerStats : MonoBehaviour
 
     public bool Heal(int amount)
     {
-        if (IsDead || amount <= 0 || currentHealth >= maxHealth) return false;
+        if (IsDead || amount <= 0) return false;
         currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
-        Debug.Log($"Player healed {amount}. Current health: {currentHealth}/{maxHealth}");
+        if (currentHealth > maxHealth) currentHealth = maxHealth;
         return true;
     }
 
@@ -49,7 +49,6 @@ public class PlayerStats : MonoBehaviour
     {
         if (IsDead || amount <= 0 || currentSanity >= maxSanity) return false;
         currentSanity = Mathf.Min(currentSanity + amount, maxSanity);
-        Debug.Log($"Player sanity +{amount}. Current sanity: {currentSanity}/{maxSanity}");
         return true;
     }
 
