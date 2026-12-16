@@ -7,6 +7,9 @@ public class EnemyAnimator : MonoBehaviour
     public void EnableAttackCollider()  { enemyAttack.EnableAttackCollider(); }
     public void DisableAttackCollider() { enemyAttack.DisableAttackCollider(); }
 
+    [SerializeField] private AudioClip attackSound;
+    [SerializeField] private AudioClip hurtSound;
+
     private void Awake()
     {
         if (enemyAttack == null) enemyAttack = GetComponentInParent<EnemyAttack>();
@@ -36,5 +39,16 @@ public class EnemyAnimator : MonoBehaviour
     public void SetDead()
     {
         animator.SetTrigger("Dead");
+    }
+
+    public void PlayAttackSound()
+    {
+        if (attackSound != null)
+            AudioManager.Instance?.PlaySFX(attackSound);
+    }
+    public void PlayHurtSound()
+    {
+        if (hurtSound != null)
+            AudioManager.Instance?.PlaySFX(hurtSound);
     }
 }

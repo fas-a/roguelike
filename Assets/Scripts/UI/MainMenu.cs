@@ -2,6 +2,14 @@ using UnityEngine;
 
 public class MainMenu : MonoBehaviour
 {
+    [Header("Audio")]
+    [SerializeField] private AudioClip bgmMusic;
+
+    private void Start()
+    {
+        if (bgmMusic != null)
+            AudioManager.Instance?.PlayMusic(bgmMusic);
+    }
     public void StartGame()
     {
         LoadScene("Gameplay");

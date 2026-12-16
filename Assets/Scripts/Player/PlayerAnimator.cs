@@ -8,6 +8,9 @@ public class PlayerAnimator : MonoBehaviour
     public void DisableAttackCollider() { playerCombat.DisableAttackCollider(); }
     public void EnableAttackCollider()  { playerCombat.EnableAttackCollider(); }
 
+    [SerializeField] private AudioClip attackSound;
+    [SerializeField] private AudioClip hurtSound;
+
     private void Awake()
     {
         animator = GetComponent<Animator>();
@@ -65,5 +68,17 @@ public class PlayerAnimator : MonoBehaviour
         isAttacking = false;
         animator.ResetTrigger("Attack");
         animator.SetTrigger("Hurt");
+    }
+
+    public void PlayAttackSound()
+    {
+        if (attackSound != null)
+            AudioManager.Instance?.PlaySFX(attackSound);
+    }
+
+    public void PlayHurtSound()
+    {
+        if (hurtSound != null)
+            AudioManager.Instance?.PlaySFX(hurtSound);
     }
 }

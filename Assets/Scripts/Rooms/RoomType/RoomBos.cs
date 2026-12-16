@@ -15,6 +15,6 @@ public class BossRoom : Room
 
     private void OnBossDefeated(EnemyStats enemy)
     {
-        Complete();
+        GameplayUi.Instance?.ShowGameOverMenu();
     }
 }

@@ -13,6 +13,7 @@ public class RunManager : MonoBehaviour
     [SerializeField] private GameObject currentRoom;
     [SerializeField] private GameObject player;
 
+    [SerializeField] private AudioClip bgmMusic;
     private int currentRoomCount;
     private bool isBossRoom;
 
@@ -23,8 +24,8 @@ public class RunManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
         Instance = this;
+        AudioManager.Instance?.PlayMusic(bgmMusic);
         SetupNextRoom(currentRoom.GetComponent<Room>());
     }
 

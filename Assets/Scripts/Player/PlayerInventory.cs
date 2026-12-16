@@ -14,6 +14,9 @@ public class PlayerInventory : MonoBehaviour
     public IReadOnlyList<ItemData> Items => items;
     public bool IsFull => items.Count >= Capacity;
 
+    [SerializeField] private AudioClip useItemSound;
+    [SerializeField] private AudioClip itemPickupSound;
+
     private void Awake()
     {
         playerStats = GetComponent<PlayerStats>();
@@ -35,6 +38,10 @@ public class PlayerInventory : MonoBehaviour
     {
         if (item == null || IsFull) return false;
         items.Add(item);
+        if (itemPickupSound != null)
+        {
+            AudioManager.Instance?.PlaySFX(itemPickupSound);
+        }
         OnInventoryChanged?.Invoke();
         return true;
     }
@@ -55,6 +62,10 @@ public class PlayerInventory : MonoBehaviour
         }
 
         items.RemoveAt(slotIndex);
+        if (useItemSound != null)
+        {
+            AudioManager.Instance?.PlaySFX(useItemSound);
+        }
         OnInventoryChanged?.Invoke();
     }
 }

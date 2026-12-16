@@ -16,6 +16,10 @@ public class UIHoverButton : MonoBehaviour,
     [Header("Animation Settings")]
     [SerializeField] private float hoverScale = 1.05f;
     [SerializeField] private float animationDuration = 0.15f;
+    
+    [Header("Audio")]
+    [SerializeField] private AudioClip hoverSound;
+    [SerializeField] private AudioClip clickSound;
 
     private Vector3 originalScale;
     private Coroutine animationCoroutine;
@@ -31,6 +35,8 @@ public class UIHoverButton : MonoBehaviour,
     public void OnPointerEnter(PointerEventData eventData)
     {
         Animate(hoverColor, originalScale * hoverScale);
+        if (hoverSound != null)
+            AudioManager.Instance?.PlaySFX(hoverSound);
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -64,5 +70,11 @@ public class UIHoverButton : MonoBehaviour,
         buttonImage.color = targetColor;
         transform.localScale = targetScale;
         animationCoroutine = null;
+    }
+
+    public void OnClick()
+    {
+        if (clickSound != null)
+            AudioManager.Instance?.PlaySFX(clickSound);
     }
 }

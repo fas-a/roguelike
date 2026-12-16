@@ -1830,6 +1830,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 813212852}
+        m_TargetAssemblyTypeName: UIHoverButton, Assembly-CSharp
+        m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &813212852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1847,6 +1859,8 @@ MonoBehaviour:
   hoverColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   hoverScale: 1.05
   animationDuration: 0.15
+  hoverSound: {fileID: 8300000, guid: b74a3204cb874404f91356a2e6a6fe0d, type: 3}
+  clickSound: {fileID: 8300000, guid: db2fc54dafca01e41894e138100bd93e, type: 3}
 --- !u!1 &823775172
 GameObject:
   m_ObjectHideFlags: 0
@@ -1981,6 +1995,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 823775177}
+        m_TargetAssemblyTypeName: UIHoverButton, Assembly-CSharp
+        m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &823775177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1998,6 +2024,8 @@ MonoBehaviour:
   hoverColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   hoverScale: 1.05
   animationDuration: 0.15
+  hoverSound: {fileID: 8300000, guid: b74a3204cb874404f91356a2e6a6fe0d, type: 3}
+  clickSound: {fileID: 8300000, guid: db2fc54dafca01e41894e138100bd93e, type: 3}
 --- !u!1 &1018234766
 GameObject:
   m_ObjectHideFlags: 0
@@ -2357,6 +2385,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1175313150}
+        m_TargetAssemblyTypeName: UIHoverButton, Assembly-CSharp
+        m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1175313150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2374,6 +2414,8 @@ MonoBehaviour:
   hoverColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   hoverScale: 1.05
   animationDuration: 0.15
+  hoverSound: {fileID: 8300000, guid: b74a3204cb874404f91356a2e6a6fe0d, type: 3}
+  clickSound: {fileID: 8300000, guid: db2fc54dafca01e41894e138100bd93e, type: 3}
 --- !u!1 &1208035134
 GameObject:
   m_ObjectHideFlags: 0
@@ -2640,6 +2682,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8909b4a881119c488adf58b8fdfaf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackSound: {fileID: 8300000, guid: 45643257031ebd249b5803574b18f0ce, type: 3}
+  hurtSound: {fileID: 8300000, guid: 2ce4cfe797ef162499c1606859b3c3a9, type: 3}
 --- !u!70 &1208035144
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -2753,6 +2797,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6490aaacdfeb05a4190e152c7236d2b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useItemSound: {fileID: 8300000, guid: 4f3180fbab5be2147b38d7605a9870bc, type: 3}
+  itemPickupSound: {fileID: 8300000, guid: c7692df25f1bd9a4ba6636b41d57d191, type: 3}
 --- !u!114 &1208035151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3269,6 +3315,7 @@ MonoBehaviour:
   maxNormalRooms: 5
   currentRoom: {fileID: 268526821}
   player: {fileID: 1208035134}
+  bgmMusic: {fileID: 8300000, guid: 9eace0dfa85790f41a30ee1311f13f64, type: 3}
 --- !u!1 &1415802593
 GameObject:
   m_ObjectHideFlags: 0
@@ -4207,6 +4254,8 @@ MonoBehaviour:
   hoverColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   hoverScale: 1.05
   animationDuration: 0.15
+  hoverSound: {fileID: 8300000, guid: b74a3204cb874404f91356a2e6a6fe0d, type: 3}
+  clickSound: {fileID: 8300000, guid: db2fc54dafca01e41894e138100bd93e, type: 3}
 --- !u!114 &1682424131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4254,6 +4303,18 @@ MonoBehaviour:
       - m_Target: {fileID: 25299057}
         m_TargetAssemblyTypeName: GameplayUI, Assembly-CSharp
         m_MethodName: RestartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1682424130}
+        m_TargetAssemblyTypeName: UIHoverButton, Assembly-CSharp
+        m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4837,6 +4898,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1856085218}
+        m_TargetAssemblyTypeName: UIHoverButton, Assembly-CSharp
+        m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1856085218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4854,6 +4927,8 @@ MonoBehaviour:
   hoverColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   hoverScale: 1.05
   animationDuration: 0.15
+  hoverSound: {fileID: 8300000, guid: b74a3204cb874404f91356a2e6a6fe0d, type: 3}
+  clickSound: {fileID: 8300000, guid: db2fc54dafca01e41894e138100bd93e, type: 3}
 --- !u!1 &1894116158
 GameObject:
   m_ObjectHideFlags: 0
@@ -5315,6 +5390,8 @@ MonoBehaviour:
   hoverColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   hoverScale: 1.05
   animationDuration: 0.15
+  hoverSound: {fileID: 8300000, guid: b74a3204cb874404f91356a2e6a6fe0d, type: 3}
+  clickSound: {fileID: 8300000, guid: db2fc54dafca01e41894e138100bd93e, type: 3}
 --- !u!114 &2060192385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5362,6 +5439,18 @@ MonoBehaviour:
       - m_Target: {fileID: 25299057}
         m_TargetAssemblyTypeName: GameplayUI, Assembly-CSharp
         m_MethodName: HidePauseMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2060192384}
+        m_TargetAssemblyTypeName: UIHoverButton, Assembly-CSharp
+        m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

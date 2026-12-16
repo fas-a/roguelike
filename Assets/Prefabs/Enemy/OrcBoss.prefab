@@ -590,6 +590,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 1917649454337255197}
   enemyAttack: {fileID: 2611438715291150447}
+  attackSound: {fileID: 8300000, guid: 04960dfbb35cf0b4b9ef3865699c115e, type: 3}
+  hurtSound: {fileID: 8300000, guid: efe862f673419ae4f81f5c65a4e8a23a, type: 3}
 --- !u!114 &4256253517513461494
 MonoBehaviour:
   m_ObjectHideFlags: 0
