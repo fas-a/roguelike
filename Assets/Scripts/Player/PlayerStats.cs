@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class PlayerStats : MonoBehaviour
 {
@@ -15,11 +16,16 @@ public class PlayerStats : MonoBehaviour
     private float drainTimer;
 
     public bool IsSanityEmpty => currentSanity <= 0;
+    public event Action OnStatsChanged;
 
     public void Awake()
     {
         currentHealth = maxHealth;
         currentSanity = maxSanity;
+    }
+    private void Start()
+    {
+        OnStatsChanged?.Invoke();
     }
 
     private void Update()
@@ -34,7 +40,7 @@ public class PlayerStats : MonoBehaviour
             drainTimer -= sanityDrainInterval;
             currentSanity = Mathf.Max(currentSanity - sanityDrainAmount, 0);
         }
-        Debug.Log($"Sanity: {currentSanity}/{maxSanity}");
+        OnStatsChanged?.Invoke();
     }
 
     public bool Heal(int amount)
@@ -42,6 +48,7 @@ public class PlayerStats : MonoBehaviour
         if (IsDead || amount <= 0) return false;
         currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
         if (currentHealth > maxHealth) currentHealth = maxHealth;
+        OnStatsChanged?.Invoke();
         return true;
     }
 
@@ -49,6 +56,7 @@ public class PlayerStats : MonoBehaviour
     {
         if (IsDead || amount <= 0 || currentSanity >= maxSanity) return false;
         currentSanity = Mathf.Min(currentSanity + amount, maxSanity);
+        OnStatsChanged?.Invoke();
         return true;
     }
 
@@ -59,6 +67,10 @@ public class PlayerStats : MonoBehaviour
         if (IsDead) return;
         currentHealth -= damage;
         if (currentHealth < 0) currentHealth = 0;
-        Debug.Log($"Player took {damage} damage. Current health: {currentHealth}");
+        OnStatsChanged?.Invoke();
+        if(currentHealth <= 0)
+        {
+            GameplayUI.Instance?.ShowGameOverMenu();
+        }
     }
 }

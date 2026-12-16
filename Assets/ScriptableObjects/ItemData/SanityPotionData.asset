@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SanityPotionData
   m_EditorClassIdentifier: 
   itemName: Sanity
-  icon: {fileID: 21300000, guid: c3611ba0ecc415d40bbaaf067b158995, type: 3}
+  icon: {fileID: 21300000, guid: df20b23b01d3af246a6cb8d7ddc1f2d4, type: 3}
   healthRestore: 0
   sanityRestore: 30

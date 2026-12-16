@@ -22,7 +22,6 @@ public class PlayerCombat : MonoBehaviour
     {
         if (PlayerEvents.Instance == null)
         {
-            Debug.LogError("PlayerEvents instance not found!");
             return;
         }
 

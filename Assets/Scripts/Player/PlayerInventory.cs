@@ -35,7 +35,6 @@ public class PlayerInventory : MonoBehaviour
     {
         if (item == null || IsFull) return false;
         items.Add(item);
-        Debug.Log($"Picked up {item.itemName}. Inventory: {items.Count}/{Capacity}");
         OnInventoryChanged?.Invoke();
         return true;
     }

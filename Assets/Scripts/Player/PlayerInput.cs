@@ -37,6 +37,7 @@ public class PlayerInput : MonoBehaviour
 
         if (keyboard.digit1Key.wasPressedThisFrame) PlayerEvents.Instance?.RaisePlayerUseItem(0);
         if (keyboard.digit2Key.wasPressedThisFrame) PlayerEvents.Instance?.RaisePlayerUseItem(1);
+        if (keyboard.escapeKey.wasPressedThisFrame) PauseGame();
     }
 
     private void OnMovement(InputAction.CallbackContext context)
@@ -52,5 +53,20 @@ public class PlayerInput : MonoBehaviour
     private void OnAttack(InputAction.CallbackContext context)
     {
         PlayerEvents.Instance?.RaisePlayerAttack();
+    }
+
+    private void PauseGame()
+    {
+        if (GameplayUI.Instance != null)
+        {
+            if (GameplayUI.Instance.IsPaused)
+            {
+                GameplayUI.Instance.HidePauseMenu();
+            }
+            else
+            {
+                GameplayUI.Instance.ShowPauseMenu();
+            }
+        }
     }
 }
