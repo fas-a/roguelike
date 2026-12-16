@@ -3085,8 +3085,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 241}
-  m_SizeDelta: {x: 107.396, y: 39.784}
+  m_AnchoredPosition: {x: -0.000024319, y: 236.7}
+  m_SizeDelta: {x: 95.4966, y: 36.9509}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1384664518
 MonoBehaviour:
@@ -3108,7 +3108,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DEAD
+  m_text: OVER
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c68ea6820625fcd48a7933a7f4fc946e, type: 2}
   m_sharedMaterial: {fileID: -4799719933116657435, guid: c68ea6820625fcd48a7933a7f4fc946e, type: 2}
@@ -3135,7 +3135,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 45.25
+  m_fontSize: 40.7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
